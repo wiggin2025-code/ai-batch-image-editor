@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI智能批量修图系统 - 一键批量抠图与智能阴影生成">
+    <title>AI 智能批量修图系统</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="header__title">AI 智能批量修图系统</h1>
+            <p class="header__subtitle">一键批量抠图 + 智能生成阴影，让修图更简单</p>
+            <span class="header__badge">Powered by Photoroom API</span>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部：设置 + 上传 -->
+            <section class="top-section">
+                <!-- 左侧设置面板 -->
+                <aside class="settings-panel">
+                    <h2 class="settings-panel__title">设置</h2>
+                    
+                    <!-- API Key 配置 -->
+                    <div class="setting-item">
+                        <label class="setting-item__label">Photoroom API Key</label>
+                        <div class="api-key-group">
+                            <input type="password" id="apiKeyInput" class="input-field" 
+                                   placeholder="请输入 API Key">
+                            <button id="btnVerify" class="btn-verify">验证</button>
+                        </div>
+                    </div>
+
+                    <!-- 阴影开关 -->
+                    <div class="setting-item">
+                        <div class="toggle-wrapper">
+                            <label class="setting-item__label" style="margin-bottom: 0;">
+                                AI 智能投影
+                            </label>
+                            <div id="shadowToggle" class="toggle active"></div>
+                        </div>
+                    </div>
+
+                    <!-- 背景色选择 -->
+                    <div class="setting-item">
+                        <label class="setting-item__label">背景颜色</label>
+                        <div class="radio-group">
+                            <div id="bgTransparent" class="radio-item active">
+                                <span class="radio-item__dot"></span>
+                                <span class="radio-item__text">透明 (PNG)</span>
+                            </div>
+                            <div id="bgWhite" class="radio-item">
+                                <span class="radio-item__dot"></span>
+                                <span class="radio-item__text">纯白 (JPG)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 开始处理按钮 -->
+                    <button id="btnProcess" class="btn-process" disabled>
+                        🚀 开始处理
+                    </button>
+                </aside>
+
+                <!-- 上传区域 -->
+                <div id="uploadZone" class="upload-zone">
+                    <span class="upload-zone__icon">📁</span>
+                    <h3 class="upload-zone__title">拖拽图片到此处上传</h3>
+                    <p class="upload-zone__subtitle">或点击选择文件（最多 50 张）</p>
+                    <div class="upload-zone__formats">
+                        <span class="format-badge">JPG</span>
+                        <span class="format-badge">PNG</span>
+                        <span class="format-badge">WebP</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 进度区域 -->
+            <section id="progressSection" class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-title">正在处理</span>
+                    <span id="progressStats" class="progress-stats">
+                        <span class="progress-stats__current">0</span> / 0
+                    </span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-bar__fill"></div>
+                </div>
+            </section>
+
+            <!-- 结果预览区域 -->
+            <section id="resultsSection" class="results-section">
+                <div class="results-header">
+                    <h2 class="results-title">处理结果</h2>
+                    <span id="resultsCount" class="results-count">共 0 张</span>
+                </div>
+                <div id="resultsGrid" class="results-grid"></div>
+            </section>
+
+            <!-- 底部留白 -->
+            <div class="bottom-spacer"></div>
+        </main>
+    </div>
+
+    <!-- 底部下载按钮 -->
+    <div id="downloadBar" class="download-bar">
+        <button id="btnDownloadAll" class="btn-download-all">
+            <span class="btn-download-all__icon">📦</span>
+            下载全部 (ZIP)
+        </button>
+    </div>
+
+    <!-- 第三方库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- 工具模块 -->
+    <script src="js/utils/file-utils.js"></script>
+    <script src="js/utils/ui-utils.js"></script>
+    
+    <!-- 功能模块 -->
+    <script src="js/modules/uploader.js"></script>
+    <script src="js/modules/api-config.js"></script>
+    <script src="js/modules/processor.js"></script>
+    <script src="js/modules/preview.js"></script>
+    <script src="js/modules/downloader.js"></script>
+    
+    <!-- 应用入口 -->
+    <script src="js/app.js"></script>
+</body>
+</html>
